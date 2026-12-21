@@ -1,235 +1,357 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@theme inline {
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --rainbow: rainbow var(--speed, 2s) infinite linear;
-  --text-3xl: 2rem;
-  --text-5xl: 2.5rem;
-  --text-6xl: 3rem;
-  --text-7xl: 4rem;
-  @keyframes rainbow {
-    0% {
-      background-position: 0%;
-    }
-    100% {
-      background-position: 200%;
+@theme {
+  /* Layout */
+  --spacing-gutter: clamp(
+    16px,
+    3vw,
+    48px
+  ); /* side padding for text; lines and media stay full-bleed */
+  --breakpoint-md: 51.3125rem; /* 821px: below this the 12-column grid collapses */
+
+  /* Palette */
+  --color-ink: #000000;
+  --color-paper: #f2f2f2;
+  --color-accent: #ff1e1e;
+  --color-accent-hover: #ff5252;
+  --color-accent-light: #ff5d5d;
+  --color-accent-hot: #ff2a30;
+  --color-on-accent: #000000;
+  --color-body: #b5b5b5;
+  --color-lead: #dadada;
+  --color-subtle: #cfcfcf;
+  --color-muted: #a8a8a8;
+  --color-faint: #5e5e5e;
+  --color-outline: #333333;
+  --color-line: #2a2a2a;
+  --color-line-strong: #3a3a3a;
+
+  /* Animations (always paired with motion-safe: in markup) */
+  --animate-line-in: line-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-sway: sway 11s ease-in-out infinite alternate;
+  --animate-blob-1: blob-1 8s ease-in-out infinite alternate;
+  --animate-blob-2: blob-2 10s ease-in-out infinite alternate;
+  --animate-blob-3: blob-3 12s ease-in-out infinite alternate;
+  --animate-grain: grain 0.7s steps(5) infinite;
+  --animate-blink: blink 1s steps(2) infinite;
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-gradient-shift: gradient-shift 9s ease-in-out infinite alternate;
+  --animate-bar-flow: bar-flow 7s ease-in-out infinite alternate;
+  --animate-bar-flow-x: bar-flow-x 7s ease-in-out infinite alternate;
+
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.4em);
     }
   }
-  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite
-    alternate;
-  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
-  @keyframes shimmer-slide {
+  @keyframes sway {
+    from {
+      transform: rotate(-7deg) scale(1.08);
+    }
     to {
-      transform: translate(calc(100cqw - 100%), 0);
+      transform: rotate(7deg) scale(1.2);
     }
   }
-  @keyframes spin-around {
-    0% {
-      transform: translateZ(0) rotate(0);
+  @keyframes blob-1 {
+    33% {
+      transform: translate(-40%, 25%) scale(1.25);
     }
-    15%,
-    35% {
-      transform: translateZ(0) rotate(90deg);
-    }
-    65%,
-    85% {
-      transform: translateZ(0) rotate(270deg);
+    66% {
+      transform: translate(20%, -20%) scale(0.85);
     }
     100% {
-      transform: translateZ(0) rotate(360deg);
+      transform: translate(35%, 15%) scale(1.1);
     }
   }
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes blob-2 {
+    33% {
+      transform: translate(45%, -25%) scale(1.35);
+    }
+    66% {
+      transform: translate(-20%, 20%) scale(0.9);
+    }
+    100% {
+      transform: translate(10%, -10%);
+    }
+  }
+  @keyframes blob-3 {
+    33% {
+      transform: translate(-35%, -35%) scale(1.2);
+    }
+    66% {
+      transform: translate(30%, 20%);
+    }
+    100% {
+      transform: translate(-10%, 25%) scale(1.15);
+    }
+  }
+  @keyframes grain {
+    20% {
+      transform: translate(-14px, 9px);
+    }
+    40% {
+      transform: translate(11px, -13px);
+    }
+    60% {
+      transform: translate(-7px, -11px);
+    }
+    80% {
+      transform: translate(13px, 7px);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.2;
+    }
+  }
   @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
     to {
-      transform: translateX(calc(-100% - var(--gap)));
+      transform: translateX(-50%);
     }
   }
-  @keyframes marquee-vertical {
-    from {
-      transform: translateY(0);
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 30%;
     }
+    50% {
+      background-position: 100% 70%;
+    }
+    100% {
+      background-position: 30% 100%;
+    }
+  }
+  @keyframes bar-flow {
     to {
-      transform: translateY(calc(-100% - var(--gap)));
+      background-position: 0 100%;
+    }
+  }
+  @keyframes bar-flow-x {
+    to {
+      background-position: 100% 0;
     }
   }
 }
 
-:root {
-  --radius: 0.625rem;
-  scroll-behavior: smooth;
+@theme inline {
+  --font-sans:
+    var(--font-inter-tight), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-inter-tight), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* Full-bleed: sections run edge to edge with no side gutters. */
+@utility page-container {
+  width: 100%;
+}
+
+/* Small uppercase monospace caption used across the page. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility text-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@utility text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-stroke-color, var(--color-paper));
+}
+
+/* Barcode-like stripe used as a decorative mark. */
+@utility barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 4px,
+    currentColor 4px 5px,
+    transparent 5px 8px,
+    currentColor 8px 11px,
+    transparent 11px 12px,
+    currentColor 12px 13px,
+    transparent 13px 16px
+  );
 }
 
 @layer base {
+  /*
+   * Past the 1440px design width, scale the whole layout up in steps so type
+   * and spacing keep the same proportions on large and 4K screens instead of
+   * stopping at their clamp() maximums.
+   */
+  @media (min-width: 1800px) {
+    html {
+      zoom: 1.25;
+    }
+  }
+  @media (min-width: 2200px) {
+    html {
+      zoom: 1.5;
+    }
+  }
+  @media (min-width: 2800px) {
+    html {
+      zoom: 2;
+    }
+  }
+  @media (min-width: 3400px) {
+    html {
+      zoom: 2.5;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  a {
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--color-accent-hover);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Scroll reveals. <ScrollReveal> sets data-reveal="in" | "out" as an element
+ * moves into or out of view, and data-reveal-dir with the scroll direction.
+ * Each change plays a time-based animation to completion; coming back into
+ * view plays the entrance again. Content is only hidden when JS is running
+ * (html.js) and the visitor has not asked for reduced motion.
+ *
+ *   .reveal          the element itself animates
+ *   .reveal-stagger  each direct child animates, one after another
+ *                    (.slide-left / .slide-right children move sideways)
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translate(var(--reveal-x), var(--reveal-y));
+    }
+  }
+  @keyframes reveal-out {
+    to {
+      opacity: 0;
+      transform: translate(var(--reveal-x), calc(var(--reveal-y) * -1));
+    }
+  }
+
   :root {
-    --text: #000000;
-    --background: #fcfaff;
-    --primary: #3900bd;
-    --secondary: #004394;
-    --accent: #0086b3;
-
-    --text-50: #f2f2f2;
-    --text-100: #e6e6e6;
-    --text-200: #cccccc;
-    --text-300: #b3b3b3;
-    --text-400: #999999;
-    --text-500: #808080;
-    --text-600: #666666;
-    --text-700: #4d4d4d;
-    --text-800: #333333;
-    --text-900: #1a1a1a;
-    --text-950: #0d0d0d;
-
-    --background-50: #f0e5ff;
-    --background-100: #e0ccff;
-    --background-200: #c299ff;
-    --background-300: #a366ff;
-    --background-400: #8533ff;
-    --background-500: #6600ff;
-    --background-600: #5200cc;
-    --background-700: #3d0099;
-    --background-800: #290066;
-    --background-900: #140033;
-    --background-950: #0a001a;
-
-    --primary-50: #ede5ff;
-    --primary-100: #dbccff;
-    --primary-200: #b899ff;
-    --primary-300: #9466ff;
-    --primary-400: #7033ff;
-    --primary-500: #4d00ff;
-    --primary-600: #3d00cc;
-    --primary-700: #2e0099;
-    --primary-800: #1f0066;
-    --primary-900: #0f0033;
-    --primary-950: #08001a;
-
-    --secondary-50: #e5f1ff;
-    --secondary-100: #cce3ff;
-    --secondary-200: #99c7ff;
-    --secondary-300: #66abff;
-    --secondary-400: #338fff;
-    --secondary-500: #0073ff;
-    --secondary-600: #005ccc;
-    --secondary-700: #004599;
-    --secondary-800: #002e66;
-    --secondary-900: #001733;
-    --secondary-950: #000b1a;
-
-    --accent-50: #e5f9ff;
-    --accent-100: #ccf2ff;
-    --accent-200: #99e6ff;
-    --accent-300: #66d9ff;
-    --accent-400: #33ccff;
-    --accent-500: #00bfff;
-    --accent-600: #0099cc;
-    --accent-700: #007399;
-    --accent-800: #004d66;
-    --accent-900: #002633;
-    --accent-950: #00131a;
-
+    --reveal-in-duration: 0.9s;
+    --reveal-out-duration: 0.5s;
+    --reveal-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --stagger-step: 120ms;
   }
-  .dark {
-    --text: #ffffff;
-    --background: #020005;
-    --primary: #7b42ff;
-    --secondary: #6baeff;
-    --accent: #4dd2ff;
 
-    --text-50: #0d0d0d;
-    --text-100: #1a1a1a;
-    --text-200: #333333;
-    --text-300: #4d4d4d;
-    --text-400: #666666;
-    --text-500: #808080;
-    --text-600: #999999;
-    --text-700: #b3b3b3;
-    --text-800: #cccccc;
-    --text-900: #e6e6e6;
-    --text-950: #f2f2f2;
+  /* Direction: content enters from the side it scrolls in from. */
+  .reveal,
+  .reveal-stagger {
+    --reveal-x: 0;
+    --reveal-y: 48px;
+  }
+  :is(.reveal, .reveal-stagger)[data-reveal-dir="up"] {
+    --reveal-y: -48px;
+  }
+  .reveal-stagger > .slide-left {
+    --reveal-x: -14%;
+    --reveal-y: 0px;
+  }
+  .reveal-stagger > .slide-right {
+    --reveal-x: 14%;
+    --reveal-y: 0px;
+  }
 
-    --background-50: #0a001a;
-    --background-100: #140033;
-    --background-200: #290066;
-    --background-300: #3d0099;
-    --background-400: #5200cc;
-    --background-500: #6600ff;
-    --background-600: #8533ff;
-    --background-700: #a366ff;
-    --background-800: #c299ff;
-    --background-900: #e0ccff;
-    --background-950: #f0e5ff;
+  /* Hidden until first revealed. */
+  .js .reveal:not([data-reveal]),
+  .js .reveal-stagger:not([data-reveal]) > :not(svg) {
+    opacity: 0;
+  }
 
-    --primary-50: #08001a;
-    --primary-100: #0f0033;
-    --primary-200: #1f0066;
-    --primary-300: #2e0099;
-    --primary-400: #3d00cc;
-    --primary-500: #4d00ff;
-    --primary-600: #7033ff;
-    --primary-700: #9466ff;
-    --primary-800: #b899ff;
-    --primary-900: #dbccff;
-    --primary-950: #ede5ff;
+  .reveal[data-reveal="in"],
+  .reveal-stagger[data-reveal="in"] > :not(svg) {
+    animation: reveal-in var(--reveal-in-duration) var(--reveal-easing) both;
+    animation-delay: calc(var(--stagger-index, 0) * var(--stagger-step));
+  }
+  .reveal[data-reveal="out"],
+  .reveal-stagger[data-reveal="out"] > :not(svg) {
+    animation: reveal-out var(--reveal-out-duration) ease-in both;
+    animation-delay: calc(var(--stagger-index, 0) * var(--stagger-step) / 3);
+  }
 
-    --secondary-50: #000b1a;
-    --secondary-100: #001733;
-    --secondary-200: #002e66;
-    --secondary-300: #004599;
-    --secondary-400: #005ccc;
-    --secondary-500: #0073ff;
-    --secondary-600: #338fff;
-    --secondary-700: #66abff;
-    --secondary-800: #99c7ff;
-    --secondary-900: #cce3ff;
-    --secondary-950: #e5f1ff;
-
-    --accent-50: #00131a;
-    --accent-100: #002633;
-    --accent-200: #004d66;
-    --accent-300: #007399;
-    --accent-400: #0099cc;
-    --accent-500: #00bfff;
-    --accent-600: #33ccff;
-    --accent-700: #66d9ff;
-    --accent-800: #99e6ff;
-    --accent-900: #ccf2ff;
-    --accent-950: #e5f9ff;
-
+  .reveal-stagger > :nth-child(2) {
+    --stagger-index: 1;
+  }
+  .reveal-stagger > :nth-child(3) {
+    --stagger-index: 2;
+  }
+  .reveal-stagger > :nth-child(4) {
+    --stagger-index: 3;
+  }
+  .reveal-stagger > :nth-child(5) {
+    --stagger-index: 4;
+  }
+  .reveal-stagger > :nth-child(n + 6) {
+    --stagger-index: 5;
   }
 }
 
-@utility text-outline {
-  color: var(--background);
-  -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: var(--text);
+/* Scroll-linked parallax. Browsers without scroll timelines show content as-is. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes scroll-drift {
+      from {
+        transform: translateY(140px);
+      }
+      to {
+        transform: translateY(-140px);
+      }
+    }
+    @keyframes scroll-away {
+      to {
+        transform: translateY(-80px) scale(0.96);
+        opacity: 0.25;
+      }
+    }
+
+    .drift {
+      animation: scroll-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .scroll-away {
+      transform-origin: left top;
+      animation: scroll-away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
 }
 
-@utility text-outline-primary {
-  color: var(--background);
-  -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: var(--primary);
-}
-
-@utility text-outline-secondary {
-  color: var(--background);
-  -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: var(--secondary);
-}
-
-@utility writing-mode-sideways {
-  writing-mode: sideways-lr;
-}
-
-@utility text-glow {
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.2));
+/* Heat-map gradient used by the "years" bar in the values band. */
+@utility heat-gradient {
+  background-image: linear-gradient(
+    var(--heat-direction, 180deg),
+    #ffffff 0%,
+    #ffe3d6 12%,
+    #ff4a3a 28%,
+    var(--color-accent) 46%,
+    #6e0b07 66%,
+    #1e5a5e 78%,
+    #050101 90%,
+    #000000 100%
+  );
 }
