@@ -4,24 +4,17 @@ Personal portfolio site for Papop Chattongchaikul — built as a single-page Nex
 
 ## Features
 
-- Built with **Next.js 16** and **React 19**
-- Responsive layout with dark theme and **Poppins** typography
-- **Motion**-based UI animation and interactive sections
-- Hero background using **Three.js** / **React Three Fiber** (beams effect)
-- **Previous work** section with case-study style content
-- **Contact** via drawer with social / external links (no backend form)
+- Built with **Next.js 16** and **React 19**, fully static
+- "Neo Swiss" dark layout on a 12-column grid with **Unbounded**, **Inter Tight** and **JetBrains Mono**
+- CSS-only motion: animated colour band, scroll-driven reveals, marquee. All of it respects `prefers-reduced-motion`
+- Live Bangkok clock, copy-to-clipboard email, and expandable job summaries on mobile
 
 ## Tech stack
 
-- [Next.js](https://nextjs.org/) — App Router, SSR/SSG
+- [Next.js](https://nextjs.org/) — App Router, static generation
 - [React](https://react.dev/) — UI
 - [TypeScript](https://www.typescriptlang.org/) — Types
-- [Tailwind CSS](https://tailwindcss.com/) v4 — Styling (`@tailwindcss/postcss`)
-- [Motion](https://motion.dev/) — Animation
-- [Three.js](https://threejs.org/) & [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber/introduction) & [@react-three/drei](https://github.com/pmndrs/drei) — WebGL hero
-- [Radix UI](https://www.radix-ui.com/) primitives — Accessible building blocks
-- [shadcn/ui](https://ui.shadcn.com/)-style components — `components/shadcn-ui`
-- [Vaul](https://github.com/emilkowalski/vaul) — Drawer
+- [Tailwind CSS](https://tailwindcss.com/) v4 — Styling (`@tailwindcss/postcss`), design tokens in `app/globals.css`
 - [OpenNext Cloudflare](https://opennext.js.org/cloudflare) & [Wrangler](https://developers.cloudflare.com/workers/wrangler/) — Cloudflare Workers deployment
 - [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/) — Linting and formatting
 - [pnpm](https://pnpm.io/) — Package manager
@@ -70,15 +63,20 @@ pnpm dev
 
 ```
 portfolio/
-├── app/                 # App Router — layout, page, global CSS
-├── components/          # Shared UI (shadcn-ui, magicui, react-bits, etc.)
-├── features/            # Page sections — Hero, Navbar, TechStack, PreviousWork, Footer
-├── public/              # Static assets
+├── app/                 # App Router: layout, page, metadata routes, global CSS + design tokens
+├── components/ui/       # Small shared building blocks (Grain, Marquee, SectionLabel, ...)
+├── config/site.ts       # Site URL, name, contact details, nav and social links
+├── features/            # One folder per page section: Header, Hero, TechStack,
+│                        # Experience, Values, Contact. Content lives next to each section.
+├── public/              # Static assets (put the CV PDF here)
 ├── wrangler.jsonc       # Cloudflare Workers config for OpenNext
 └── package.json
 ```
 
 Path alias: `@ppaop/*` maps to the repository root (see `tsconfig.json`).
+
+To update content, edit `config/site.ts` (contact details), `features/TechStack/constants.ts`,
+`features/Experience/content.ts` and `features/Values/constants.ts`.
 
 ## Deployment (Cloudflare)
 
@@ -92,8 +90,5 @@ PapopCtck — [@PapopCtck](https://github.com/PapopCtck)
 
 - [Next.js documentation](https://nextjs.org/docs)
 - [Tailwind CSS documentation](https://tailwindcss.com/docs)
-- [Motion documentation](https://motion.dev/docs)
-- [Three.js documentation](https://threejs.org/docs/)
-- [React Three Fiber documentation](https://docs.pmnd.rs/react-three-fiber)
 - [Cloudflare Workers documentation](https://developers.cloudflare.com/docs)
 - [OpenNext Cloudflare](https://opennext.js.org/cloudflare)
