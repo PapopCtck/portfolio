@@ -1,37 +1,52 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono, Unbounded } from "next/font/google";
+import { ScrollReveal } from "@ppaop/components/ui/ScrollReveal";
+import { SITE } from "@ppaop/config/site";
 import "./globals.css";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "900"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
-const BASE_URL = "https://ppaopctck.cc";
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const TITLE = `${SITE.name} | Portfolio`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "// PPAOP . | Portfolio",
-    template: "%s | PPAOP Portfolio",
+    default: TITLE,
+    template: `%s | ${SITE.handle} Portfolio`,
   },
-  description:
-    "Personal Portfolio of Papop Chattongchaikul. Software Engineer based in Bangkok, Thailand.",
+  description: SITE.description,
   keywords: [
-    "Papop Chattongchaikul",
-    "PPAOP",
+    SITE.name,
+    SITE.handle,
+    "Senior Frontend Developer",
+    "Frontend Architecture",
+    "Design Systems",
     "Software Engineer",
-    "Full Stack Developer",
-    "Frontend Developer",
-    "Backend Developer",
     "Bangkok",
     "Thailand",
     "Portfolio",
   ],
-  authors: [{ name: "Papop Chattongchaikul", url: BASE_URL }],
-  creator: "Papop Chattongchaikul",
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
   robots: {
     index: true,
     follow: true,
@@ -42,24 +57,19 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: BASE_URL,
-  },
+  alternates: { canonical: SITE.url },
   openGraph: {
-    url: BASE_URL,
+    url: SITE.url,
     type: "website",
-    siteName: "PPAOP Portfolio",
-    title: "// PPAOP . | Portfolio",
-    description:
-      "Personal Portfolio of Papop Chattongchaikul. Software Engineer based in Bangkok, Thailand.",
+    siteName: `${SITE.handle} Portfolio`,
+    title: TITLE,
+    description: SITE.description,
     locale: "en_US",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "// PPAOP . | Portfolio",
-    description:
-      "Personal Portfolio of Papop Chattongchaikul. Software Engineer based in Bangkok, Thailand.",
-    creator: "@ppaopctck",
+    card: "summary",
+    title: TITLE,
+    description: SITE.description,
   },
 };
 
@@ -69,9 +79,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${poppins.variable}`}>
-      <body className="bg-(--background) font-sans text-(--text) antialiased">
+    <html
+      lang="en"
+      // The inline script below adds `js` before hydration.
+      suppressHydrationWarning
+      className={`${interTight.variable} ${unbounded.variable} ${jetBrainsMono.variable}`}
+    >
+      <head>
+        {/* Marks JS as available before first paint so reveal targets can
+            start hidden without a flash. Without JS everything stays visible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
+      <body className="bg-ink text-paper font-sans antialiased select-none">
         {children}
+        <ScrollReveal />
       </body>
     </html>
   );

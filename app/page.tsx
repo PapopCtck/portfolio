@@ -1,17 +1,21 @@
-import { Footer } from "@ppaop/features/Footer";
+import { Contact } from "@ppaop/features/Contact";
+import { Experience } from "@ppaop/features/Experience";
+import { Header } from "@ppaop/features/Header";
 import { Hero } from "@ppaop/features/Hero";
-import { Navbar } from "@ppaop/features/Navbar";
-import { PreviousWork } from "@ppaop/features/PreviousWork";
 import { TechStack } from "@ppaop/features/TechStack";
+import { Values } from "@ppaop/features/Values";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen min-w-screen flex-col">
-      <Navbar />
-      <Hero />
-      <TechStack />
-      <PreviousWork />
-      <Footer />
-    </main>
+    <div id="top" className="min-h-screen">
+      <Header />
+      <main>
+        <Hero />
+        <TechStack />
+        <Experience />
+        <Values />
+        <Contact />
+      </main>
+    </div>
   );
 }

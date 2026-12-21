@@ -1,88 +1,50 @@
-import LogoLoop from "@ppaop/components/react-bits/LogoLoop";
-import { InteractiveCurvedLoop } from "@ppaop/components/ui/curvedLoop";
-import { SectionHeading } from "@ppaop/components/ui/section-heading";
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiTailwindcss,
-  SiMantine,
-  SiShadcnui,
-  SiNodedotjs,
-  SiGo,
-  SiPostgresql,
-  SiCssmodules,
-} from "react-icons/si";
+import { Fragment } from "react";
+import { SectionLabel } from "@ppaop/components/ui/SectionLabel";
+import { TECH_STACK } from "./constants";
 
-const techLogos = [
-  { node: <SiReact />, title: "React", href: "https://react.dev" },
-  { node: <SiNextdotjs />, title: "Next.js", href: "https://nextjs.org" },
-  {
-    node: <SiTypescript />,
-    title: "TypeScript",
-    href: "https://www.typescriptlang.org",
-  },
-  {
-    node: <SiCssmodules />,
-    title: "CSS Modules",
-    href: "https://github.com/css-modules/css-modules",
-  },
-  {
-    node: <SiTailwindcss />,
-    title: "Tailwind CSS",
-    href: "https://tailwindcss.com",
-  },
-  {
-    node: <SiMantine />,
-    title: "Mantine",
-    href: "https://mantine.dev",
-  },
-  {
-    node: <SiShadcnui />,
-    title: "Shadcn UI",
-    href: "https://ui.shadcn.com",
-  },
-  {
-    node: <SiNodedotjs />,
-    title: "Node.js",
-    href: "https://nodejs.org",
-  },
-  {
-    node: <SiGo />,
-    title: "Golang",
-    href: "https://go.dev",
-  },
-  {
-    node: <SiPostgresql />,
-    title: "PostgreSQL",
-    href: "https://www.postgresql.org",
-  },
-];
-
-export const TechStack = () => {
-  return (
-    <section id="tech-stack" className="relative z-2">
-      <InteractiveCurvedLoop />
-      <SectionHeading className="px-4 md:px-7">
-        <div>
-          <span className="text-outline">TEC</span>
-          <span>HSTA</span>
-          <span className="text-outline">CK</span>
-        </div>
-      </SectionHeading>
-      <LogoLoop
-        logos={techLogos}
-        speed={50}
-        direction="left"
-        logoHeight={60}
-        gap={60}
-        hoverSpeed={0}
-        scaleOnHover
-        fadeOut
-        fadeOutColor="#000"
-        ariaLabel="Tech Stack"
-        className="mt-16 md:mt-48"
-      />
-    </section>
-  );
-};
+export const TechStack = () => (
+  <section
+    id="stack"
+    aria-labelledby="stack-heading"
+    className="page-container scroll-mt-4"
+  >
+    <div className="border-paper pl-gutter max-md:pr-gutter grid grid-cols-1 gap-y-5 border-t pt-6 pb-[clamp(72px,8vw,112px)] md:grid-cols-12 md:gap-x-6">
+      <div className="reveal flex flex-col gap-2.5 md:col-span-3">
+        <SectionLabel>(01)</SectionLabel>
+        <h2
+          id="stack-heading"
+          className="font-display m-0 text-[22px] leading-[1.05] font-bold uppercase"
+        >
+          Tech
+          <br />
+          Stack
+        </h2>
+      </div>
+      <dl className="reveal-stagger border-line m-0 flex flex-col border-b md:col-span-9">
+        {TECH_STACK.map(({ category, items }) => (
+          <div
+            key={category}
+            className="border-line grid grid-cols-1 items-baseline gap-y-1.5 border-t py-3.5 md:grid-cols-12 md:gap-x-6"
+          >
+            <dt className="label-mono text-muted md:col-span-2">{category}</dt>
+            <dd className="md:pr-gutter m-0 text-xl leading-[1.4] font-medium tracking-[-0.01em] md:col-span-10">
+              {items.map((item, index) => (
+                <Fragment key={item}>
+                  {index > 0 && (
+                    <>
+                      <span aria-hidden="true" className="text-faint">
+                        {" / "}
+                      </span>
+                      <span className="sr-only">, </span>
+                    </>
+                  )}
+                  {item}
+                </Fragment>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
